@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#E97A3A"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="#0F0F0F"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:text="СОЗДАНИЕ ЗАЯВКИ"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#BA5F5F"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text=" Имя Фамилия"
+                android:textColor="#ECECEC"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etOwner"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="#3A3A3A"
+                android:hint="Например Иван Иванов"
+                android:inputType="textCapWords|textPersonName"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8E8E8E" />
+
+            <TextView
+                android:id="@+id/tvOwnerError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="УКАЖИТЕ_ИМЯ_ВЛАДЕЛЬЦА"
+                android:textColor="#FF5550"
+                android:textSize="12sp"
+                android:visibility="gone" />
+
+            <!-- Телефон -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="6dp"
+                android:text="Телефон"
+                android:textColor="#ECECEC"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etPhone"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="#3A3A3A"
+                android:hint="+7(___)-___-___"
+                android:inputType="phone"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8E8E8E" />
+
+            <TextView
+                android:id="@+id/tvPhoneError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="УКАЖИТЕ_КОРРЕКТНЫЙ_ТЕЛЕФОН"
+                android:textColor="#FF5550"
+                android:textSize="12sp"
+                android:visibility="gone" />
+            <!-- МОДЕЛЬ УСТРОЙСТВА -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="6dp"
+                android:text="Модель устройства"
+                android:textColor="#ECECEC"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etModel"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="#3A3A3A"
+                android:hint="Например Samsung A51"
+                android:inputType="textCapWords"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8E8E8E" />
+
+            <TextView
+                android:id="@+id/tvModelError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="УКАЖИТЕ МОДЕЛЬ УСТРОЙСТВА"
+                android:textColor="#EF5350"
+                android:textSize="12sp"
+                android:visibility="gone" />
+
+            <!-- ОПИСАНИЕ НЕИСПРАВНОСТИ -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="6dp"
+                android:text="Описание неисправности"
+                android:textColor="#ECECEC"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/etDesc"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:background="#373737"
+                android:gravity="top|start"
+                android:hint="Кратко опишите проблему"
+                android:inputType="textMultiLine"
+                android:maxLines="5"
+                android:paddingLeft="16dp"
+                android:paddingTop="12dp"
+                android:paddingRight="16dp"
+                android:paddingBottom="12dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#8E8E8E" />
+            <!-- Дата / Время -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:weightSum="2">
+
+                <Button
+                    android:id="@+id/btnPickDate"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@null"
+                    android:contentDescription="Выбрать_дату"
+                    android:text="ВЫБРАТЬ ДАТУ"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:tooltipText="Выбрать_дату" />
+
+                <Space
+                    android:layout_width="12dp"
+                    android:layout_height="1dp" />
+
+                <Button
+                    android:id="@+id/btnPickTime"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@null"
+                    android:contentDescription="Выбрать время"
+                    android:text="ВЫБРАТЬ ВРЕМЯ"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:tooltipText="Выбрать время" />
+
+            </LinearLayout>
+
+            <!-- INFO: выбранные дата/время -->
+            <TextView
+                android:id="@+id/tvPicked"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Дата:__.__.___Время:__:__"
+                android:textColor="#EEEEEE"
+                android:textSize="13sp" />
+            <!-- ОТПРАВИТЬ -->
+            <Button
+                android:id="@+id/btnSubmit"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="20dp"
+                android:background="#241919"
+                android:contentDescription="ОТПРАВИТЬ ЗАЯВКУ НА РЕМОНТ"
+                android:text="ОТПРАВИТЬ ЗАЯВКУ"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:tooltipText="ОТПРАВИТЬ ЗАЯВКУ" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

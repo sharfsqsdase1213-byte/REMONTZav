@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#2F2F2F"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#E97A3A"
+        android:orientation="vertical">
+
+        <!-- ЗАГОЛОВОК С ЧАСАМИ -->
+        <TextView
+            android:id="@+id/tvClock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#82A5B8"
+            android:gravity="center"
+            android:padding="12dp"
+            android:text="-- : --"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+        <!-- КНОПКИ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <Button
+                android:id="@+id/btnCreateRepair"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="#000000"
+                android:backgroundTint="#E4DFDF"
+                android:text="СОЗДАТЬ ЗАЯВКУ"
+                android:textColor="#07E251"
+                android:textColorHint="#ABA3A3"
+                android:textColorLink="#CECECE"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnStats"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="12dp"
+                android:background="#000000"
+                android:backgroundTint="@null"
+                android:text="СТАТИСТИКА"
+                android:textColor="#07E251"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnCreatePaint"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="12dp"
+                android:background="#000000"
+                android:backgroundTint="#C37676"
+                android:text="ИСТОРИЯ"
+                android:textColor="#07E251"
+                android:textColorHighlight="#FFFFFF"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- ==== ЗАЯВКИ ==== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:paddingLeft="16dp"
+            android:paddingTop="8dp"
+            android:paddingRight="16dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Заявки на РЕМОНТ"
+                android:textColor="#07E251"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnSortAZRepair"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Сортировка_заявок_по_алфавиту"
+                android:src="@android:drawable/ic_menu_sort_alphabetically"
+                android:tooltipText="Сортировка_заявок_по_алфавиту"
+                app:tint="#07E251" />
+
+            <ImageButton
+                android:id="@+id/btnSortDateRepair"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Сортировка_заявок_по_дате"
+                android:src="@android:drawable/ic_menu_my_calendar"
+                android:tooltipText="Сортировка_заявок_по_дате"
+                app:tint="#07E251" />
+
+        </LinearLayout>
+        <!-- Заголовок таблицы РЕМОНТА -->
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="12dp"
+            android:layout_marginRight="12dp">
+
+            <TableRow>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:padding="8dp"
+                    android:text="Номер"
+                    android:textColor="#07E251"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:padding="8dp"
+                    android:text="Дата"
+                    android:textColor="#07E251"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:padding="8dp"
+                    android:text="Время"
+                    android:textColor="#07E251"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:padding="8dp"
+                    android:text="Статус"
+                    android:textColor="#07E251"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:padding="8dp"
+                    android:text="Действие"
+                    android:textColor="#07E251"
+                    android:textStyle="bold" />
+            </TableRow>
+        </TableLayout>
+
+        <!-- Список таблицы РЕМОНТА -->
+        <TableLayout
+            android:id="@+id/tableRepair"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="12dp"
+            android:layout_marginRight="12dp"
+            android:layout_marginBottom="8dp"
+            android:background="#101010"
+            android:padding="8dp" />
+
+        <!-- ==== ПОКРАСКИ ==== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:paddingLeft="16dp"
+            android:paddingTop="16dp"
+            android:paddingRight="16dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="ЗАЯВКИ_НА_ПОКРАСКИ"
+                android:textColor="#07E251"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnSortAZPaint"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Сортировка_покрасок_по_алфавиту"
+                android:src="@android:drawable/ic_menu_sort_alphabetically"
+                android:tooltipText="Сортировка_покрасок_по_алфавиту"
+                app:tint="#07E251" />
+
+            <ImageButton
+                android:id="@+id/btnSortDatePaint"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Сортировка_покрасок_по_дате"
+                android:src="@android:drawable/ic_menu_my_calendar"
+                android:tooltipText="Сортировка_покрасок_по_дате"
+                app:tint="#07E251" />
+        </LinearLayout>
+
+        <!-- Таблица списка Ремонтов -->
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="12dp"
+            android:layout_marginRight="12dp">
+
+
+            <TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="8dp"
+                        android:text="Модель"
+                        android:textColor="#07E251"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="8dp"
+                        android:text="Цвет"
+                        android:textColor="#07E251"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="8dp"
+                        android:text="Дата"
+                        android:textColor="#07E251"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="8dp"
+                        android:text="Статус"
+                        android:textColor="#07E251"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:padding="8dp"
+                        android:text="Действие"
+                        android:textColor="#07E251"
+                        android:textStyle="bold" />
+                </TableRow>
+            </TableRow>
+
+        </TableLayout>
+
+        <!-- Таблица списка Покрасок -->
+        <TableLayout
+            android:id="@+id/tablePaint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="12dp"
+            android:layout_marginRight="12dp"
+            android:layout_marginBottom="12dp"
+            android:background="#101010"
+            android:padding="8dp" />
+
+    </LinearLayout>
+</ScrollView>
